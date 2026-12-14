@@ -1,5 +1,6 @@
 param([switch]$Recommended, [switch]$Restore, [switch]$SilentConsole, [string]$RepoUrl = "https://raw.githubusercontent.com/keremmss/WinOptimizer/main")
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force -ErrorAction SilentlyContinue
 
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $isAdmin) {
@@ -30,8 +31,8 @@ if (-not $isLocal) {
     }
 }
 
-. "$baseDir\Core\Backup.ps1"
-. "$baseDir\Core\Engine.ps1"
+. ([scriptblock]::Create((Get-Content "$baseDir\Core\Backup.ps1" -Raw -Encoding UTF8)))
+. ([scriptblock]::Create((Get-Content "$baseDir\Core\Engine.ps1" -Raw -Encoding UTF8)))
 
 if ($Restore) {
     $count = Restore-RegistryState -SnapshotPath "$baseDir\Backups\latest_snapshot.json"
