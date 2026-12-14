@@ -1,0 +1,212 @@
+﻿{
+    "Subtitle":  {
+                     "tr":  "Gelistirilmis Windows Debloat, Gizlilik ve Performans Yoneticisi",
+                     "en":  "Advanced Windows Debloat, Privacy \u0026 Performance Manager",
+                     "de":  "Erweiterter Windows Debloat-, Datenschutz- \u0026 Leistungsmanager",
+                     "fr":  "Gestionnaire avance d\u0027optimisation et de confidentialite Windows",
+                     "ar":  "مدير تحسين الخصوصية والأداء المتقدم لنظام ويندوز"
+                 },
+    "CatAll":  {
+                   "tr":  "Tumu",
+                   "en":  "All Tweaks",
+                   "de":  "Alle",
+                   "fr":  "Tout",
+                   "ar":  "الكل"
+               },
+    "CatPrivacy":  {
+                       "tr":  "Gizlilik",
+                       "en":  "Privacy",
+                       "de":  "Datenschutz",
+                       "fr":  "Confidentialite",
+                       "ar":  "الخصوصية"
+                   },
+    "CatAI":  {
+                  "tr":  "Yapay Zeka",
+                  "en":  "AI Features",
+                  "de":  "KI-Funktionen",
+                  "fr":  "Fonctions IA",
+                  "ar":  "الذكاء الاصطناعي"
+              },
+    "CatPerf":  {
+                    "tr":  "Performans",
+                    "en":  "Performance",
+                    "de":  "Leistung",
+                    "fr":  "Performances",
+                    "ar":  "الأداء"
+                },
+    "CatSystem":  {
+                      "tr":  "Sistem",
+                      "en":  "System",
+                      "de":  "System",
+                      "fr":  "Systeme",
+                      "ar":  "النظام"
+                  },
+    "CatUI":  {
+                  "tr":  "Arayuz",
+                  "en":  "Interface",
+                  "de":  "Oberflache",
+                  "fr":  "Interface",
+                  "ar":  "الواجهة"
+              },
+    "CatBloat":  {
+                     "tr":  "Uygulamalar",
+                     "en":  "Bloatware",
+                     "de":  "Bloatware",
+                     "fr":  "Applications",
+                     "ar":  "التطبيقات"
+                 },
+    "SearchHint":  {
+                       "tr":  "Ayarlarda ara...",
+                       "en":  "Search tweaks...",
+                       "de":  "Einstellungen suchen...",
+                       "fr":  "Rechercher...",
+                       "ar":  "البحث في الإعدادات..."
+                   },
+    "SelectedCount":  {
+                          "tr":  "Secili: {0} ayar",
+                          "en":  "Selected: {0} tweaks",
+                          "de":  "Ausgewahlt: {0}",
+                          "fr":  "Selectionne : {0}",
+                          "ar":  "المحدد: {0}"
+                      },
+    "BtnSafe":  {
+                    "tr":  "Onerilenleri Sec",
+                    "en":  "Select Safe",
+                    "de":  "Sichere wahlen",
+                    "fr":  "Securise",
+                    "ar":  "تحديد الآمن"
+                },
+    "BtnClear":  {
+                     "tr":  "Temizle",
+                     "en":  "Clear All",
+                     "de":  "Leeren",
+                     "fr":  "Effacer",
+                     "ar":  "مسح الكل"
+                 },
+    "ChkRestore":  {
+                       "tr":  "Islem oncesi Sistem Geri Yukleme Noktasi olustur",
+                       "en":  "Create System Restore Point before applying",
+                       "de":  "Wiederherstellungspunkt vor Anwendung erstellen",
+                       "fr":  "Creer un point de restauration avant application",
+                       "ar":  "إنشاء نقطة استعادة النظام قبل التطبيق"
+                   },
+    "BtnRestore":  {
+                       "tr":  "Son Yedegi Geri Yukle",
+                       "en":  "Restore Backup",
+                       "de":  "Backup wiederherstellen",
+                       "fr":  "Restaurer",
+                       "ar":  "استعادة النسخة"
+                   },
+    "BtnApply":  {
+                     "tr":  "Optimizasyonlari Uygula",
+                     "en":  "Apply Tweaks",
+                     "de":  "Anwenden",
+                     "fr":  "Appliquer",
+                     "ar":  "تطبيق التحسينات"
+                 },
+    "ActiveBadge":  {
+                        "tr":  "Aktif",
+                        "en":  "Active",
+                        "de":  "Aktiv",
+                        "fr":  "Actif",
+                        "ar":  "نشط"
+                    },
+    "ReadyLog":  {
+                     "tr":  "Hazir. Sol menuden kategori secebilir veya arama yapabilirsiniz.",
+                     "en":  "Ready. Select a category from the sidebar or search.",
+                     "de":  "Bereit. Kategorie wahlen oder suchen.",
+                     "fr":  "Pret. Choisissez une categorie ou recherchez.",
+                     "ar":  "جاهز. اختر فئة من القائمة الجانبية أو ابحث."
+                 },
+    "LogRestorePoint":  {
+                            "tr":  "Sistem geri yukleme noktasi olusturuluyor...",
+                            "en":  "Creating System Restore Point...",
+                            "de":  "Wiederherstellungspunkt wird erstellt...",
+                            "fr":  "Creation du point de restauration...",
+                            "ar":  "جاري إنشاء نقطة استعادة النظام..."
+                        },
+    "LogBackupSaved":  {
+                           "tr":  "Kayit defteri yedegi alindi: {0}",
+                           "en":  "Registry backup saved: {0}",
+                           "de":  "Registrierungs-Backup gespeichert: {0}",
+                           "fr":  "Sauvegarde du registre enregistree : {0}",
+                           "ar":  "تم حفظ نسخة السجل الاحتياطية: {0}"
+                       },
+    "LogApplying":  {
+                        "tr":  "Uygulaniyor: {0}",
+                        "en":  "Applying: {0}",
+                        "de":  "Wird angewendet: {0}",
+                        "fr":  "Application : {0}",
+                        "ar":  "جاري التطبيق: {0}"
+                    },
+    "LogExplorer":  {
+                        "tr":  "Arayuz degisiklikleri icin Windows Gezgini yenileniyor...",
+                        "en":  "Restarting Windows Explorer for UI changes...",
+                        "de":  "Windows-Explorer wird neu gestartet...",
+                        "fr":  "Redemarrage de l\u0027Explorateur Windows...",
+                        "ar":  "جاري إعادة تشغيل مستكشف ويندوز..."
+                    },
+    "LogDone":  {
+                    "tr":  "Tamamlandi ({0} ayar islendi).",
+                    "en":  "Completed ({0} tweaks applied).",
+                    "de":  "Abgeschlossen ({0} Einstellungen).",
+                    "fr":  "Termine ({0} parametres appliques).",
+                    "ar":  "اكتمل (تم تطبيق {0} إعدادات)."
+                },
+    "LogNoSelection":  {
+                           "tr":  "Lutfen en az bir ayar secin.",
+                           "en":  "Please select at least one tweak.",
+                           "de":  "Bitte wahlen Sie mindestens eine Option.",
+                           "fr":  "Veuillez selectionner au moins un parametre.",
+                           "ar":  "يرجى تحديد إعداد واحد على الأقل."
+                       },
+    "LogRestored":  {
+                        "tr":  "Geri yukleme tamamlandi: {0} ayar eski haline getirildi.",
+                        "en":  "Restore completed: {0} settings reverted.",
+                        "de":  "Wiederherstellung abgeschlossen: {0} Einstellungen.",
+                        "fr":  "Restauration terminee : {0} parametres.",
+                        "ar":  "اكتملت الاستعادة: تمت إعادة {0} إعدادات."
+                    },
+    "LogError":  {
+                     "tr":  "Hata: {0}",
+                     "en":  "Error: {0}",
+                     "de":  "Fehler: {0}",
+                     "fr":  "Erreur : {0}",
+                     "ar":  "خطأ: {0}"
+                 },
+    "LogReverting":  {
+                         "tr":  "Eski haline donduruluyor: {0}",
+                         "en":  "Reverting: {0}",
+                         "de":  "Wird zuruckgesetzt: {0}",
+                         "fr":  "Restauration : {0}",
+                         "ar":  "جاري التراجع عن: {0}"
+                     },
+    "LogReverted":  {
+                        "tr":  "Tamamlandi ({0} uygulandi, {1} geri alindi).",
+                        "en":  "Completed ({0} applied, {1} reverted).",
+                        "de":  "Abgeschlossen ({0} angewendet, {1} zuruckgesetzt).",
+                        "fr":  "Termine ({0} appliques, {1} restaures).",
+                        "ar":  "اكتمل (تم تطبيق {0} والتراجع عن {1})."
+                    },
+    "PendingCount":  {
+                         "tr":  "Bekleyen degisiklik: {0}",
+                         "en":  "Pending changes: {0}",
+                         "de":  "Ausstehende Anderungen: {0}",
+                         "fr":  "Modifications en attente : {0}",
+                         "ar":  "التغييرات المعلقة: {0}"
+                     },
+    "ConfirmRevert":  {
+                          "tr":  "{0} aktif ayar varsayilan Windows haline geri dondurulecek. Onayliyor musunuz?",
+                          "en":  "{0} active tweak(s) will be reverted to default Windows settings. Continue?",
+                          "de":  "{0} aktive Einstellung(en) werden zuruckgesetzt. Fortfahren?",
+                          "fr":  "{0} parametre(s) actif(s) vont etre reinitialises. Continuer ?",
+                          "ar":  "سيتم التراجع عن {0} إعدادات نشطة. هل تريد المتابعة؟"
+                      },
+    "LogFileSaved":  {
+                         "tr":  "Islem raporu masaustune kaydedildi: {0}",
+                         "en":  "Log file saved to Desktop: {0}",
+                         "de":  "Protokolldatei auf dem Desktop gespeichert: {0}",
+                         "fr":  "Fichier journal enregistre sur le Bureau : {0}",
+                         "ar":  "تم حفظ ملف السجل على سطح المكتب: {0}"
+                     }
+}
