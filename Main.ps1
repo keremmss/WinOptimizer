@@ -1,4 +1,4 @@
-﻿param([switch]$Recommended, [switch]$Restore, [switch]$SilentConsole, [string]$RepoUrl = "https://raw.githubusercontent.com/keremmss/WinOptimizer/main")
+param([switch]$Recommended, [switch]$Restore, [switch]$SilentConsole, [string]$RepoUrl = "https://raw.githubusercontent.com/keremmss/WinOptimizer/main")
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
