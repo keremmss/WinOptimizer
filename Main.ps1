@@ -1,23 +1,49 @@
-﻿param([switch]$Recommended, [switch]$Restore, [string]$RepoUrl = "https://raw.githubusercontent.com/keremmss/WinOptimizer/main")
-if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-    $argList = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`"" + $(if ($Recommended) { " -Recommended" }) + $(if ($Restore) { " -Restore" })
-    Start-Process powershell.exe -Verb RunAs -WindowStyle Hidden -ArgumentList $argList; exit
+﻿param([switch]$Recommended, [switch]$Restore, [switch]$SilentConsole, [string]$RepoUrl = "https://raw.githubusercontent.com/keremmss/WinOptimizer/main")
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+$isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+if (-not $isAdmin) {
+    if ($PSCommandPath -and (Test-Path $PSCommandPath)) {
+        $argList = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`"" + $(if ($Recommended) { " -Recommended" }) + $(if ($Restore) { " -Restore" }) + $(if ($SilentConsole) { " -SilentConsole" })
+        Start-Process powershell.exe -Verb RunAs -WindowStyle Hidden -ArgumentList $argList
+    } else {
+        $flags = $(if ($Recommended) { " -Recommended" }) + $(if ($Restore) { " -Restore" })
+        $cmd = "[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; & ([scriptblock]::Create((irm '$RepoUrl/Main.ps1')))$flags"
+        Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command `"$cmd`""
+    }
+    exit
 }
-if (-not $Recommended -and -not $Restore) {
-    Add-Type -Name Win32Console -Namespace WinOptimizer -MemberDefinition '[DllImport("kernel32.dll")] public static extern IntPtr GetConsoleWindow(); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);'
+
+$hideConsole = {
+    Add-Type -Name Win32Console -Namespace WinOptimizer -MemberDefinition '[DllImport("kernel32.dll")] public static extern IntPtr GetConsoleWindow(); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);' -ErrorAction SilentlyContinue
     $cHwnd = [WinOptimizer.Win32Console]::GetConsoleWindow()
     if ($cHwnd -ne [IntPtr]::Zero) { [WinOptimizer.Win32Console]::ShowWindow($cHwnd, 0) | Out-Null }
 }
+if ($SilentConsole) { & $hideConsole }
 
-$baseDir = if ($PSScriptRoot -and (Test-Path "$PSScriptRoot\Core\Engine.ps1")) { $PSScriptRoot } else { "$env:TEMP\WinOptimizer" }
-if (-not (Test-Path "$baseDir\Core\Engine.ps1")) {
+$isLocal = ($PSScriptRoot -and (Test-Path "$PSScriptRoot\Core\Engine.ps1"))
+$baseDir = if ($isLocal) { $PSScriptRoot } else { "$env:TEMP\WinOptimizer" }
+if (-not $isLocal) {
     New-Item -ItemType Directory -Force -Path "$baseDir\Core", "$baseDir\UI", "$baseDir\Config", "$baseDir\Backups" | Out-Null
-    foreach ($rel in @("Core/Backup.ps1", "Core/Engine.ps1", "Config/tweaks.json", "Config/lang.json", "UI/MainWindow.xaml")) { Invoke-WebRequest -Uri "$RepoUrl/$rel" -OutFile (Join-Path $baseDir ($rel -replace '/', '\')) -UseBasicParsing }
+    foreach ($rel in @("Core/Backup.ps1", "Core/Engine.ps1", "Config/tweaks.json", "Config/lang.json", "UI/MainWindow.xaml")) {
+        Invoke-WebRequest -Uri "$RepoUrl/$rel" -OutFile (Join-Path $baseDir ($rel -replace '/', '\')) -UseBasicParsing -ErrorAction Stop
+    }
 }
-. "$baseDir\Core\Backup.ps1"; . "$baseDir\Core\Engine.ps1"
-if ($Restore) { $count = Restore-RegistryState -SnapshotPath "$baseDir\Backups\latest_snapshot.json"; Write-Host "$count settings restored." -ForegroundColor Green; exit }
+
+. "$baseDir\Core\Backup.ps1"
+. "$baseDir\Core\Engine.ps1"
+
+if ($Restore) {
+    $count = Restore-RegistryState -SnapshotPath "$baseDir\Backups\latest_snapshot.json"
+    Write-Host "$count settings restored." -ForegroundColor Green
+    exit
+}
+
 $tweaks = Get-WinOptimizerTweaks -ConfigPath "$baseDir\Config\tweaks.json"
-if ($Recommended) { Invoke-WinOptimizerTweaks -SelectedTweaks ($tweaks | Where-Object { $_.Risk -eq "Safe" }) -CreateRestorePoint -Lang "en"; exit }
+if ($Recommended) {
+    Invoke-WinOptimizerTweaks -SelectedTweaks ($tweaks | Where-Object { $_.Risk -eq "Safe" }) -CreateRestorePoint -Lang "en"
+    exit
+}
 
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
 $langData = Get-Content "$baseDir\Config\lang.json" -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -131,5 +157,6 @@ $btnApply.Add_Click({
     $txtLog.AppendText("`r`n" + ($langData.LogFileSaved.($script:currentLang) -f $savedFile))
     $txtLog.ScrollToEnd()
 })
-$null = $window.ShowDialog()
 
+if (-not $SilentConsole) { & $hideConsole }
+$null = $window.ShowDialog()
