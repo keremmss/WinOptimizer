@@ -1,4 +1,5 @@
 ﻿# WinOptimizer v1.0
+![Uploading Gemini_Generated_Image_rezxrorezxrorezx.jpeg…]()
 
 Modern, lightweight, and multi-language Windows 10/11 optimization, privacy, and debloat utility built with PowerShell and WPF (Fluent Dark UI).
 
